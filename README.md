@@ -2,7 +2,7 @@
 
 Bluetooth 6.0 Channel Sounding (CS) measurements recorded in motion, with motion-capture ground truth, and a digital twin of the same corridor as a `.dmodl` model. Python scripts run the model with the [modelSolver](https://github.com/idzafic/modelSolver) core, which is available in Python through the [dTwin](https://github.com/idzafic/dTwin) package.
 
-The repository accompanies the paper *Identifying Digital Twins from Bluetooth 6.0 Channel Sounding* by Dzenita Dzafic, Izudin Džafić, and Michael Sedlak (in preparation).
+The repository accompanies the paper *Digital Twin Identification for Bluetooth 6.0 Channel Sounding Ranging* by Dzenita Dzafic, Izudin Džafić, and Michael Sedlak (in preparation).
 
 ![Motion tracks](figures/motion_tracks.png)
 
@@ -26,7 +26,7 @@ No separate modelSolver binary is needed.
 |---|---|
 | `data/channel_sounding/` | 38,906 CS procedures in 10 runs of 10 min: raw tones, distances and true distance ([description](data/channel_sounding/README.md)) |
 | `data/motion/`, `data/map/` | full tag tracks at 20 Hz, reflector survey and corridor plan ([description](data/README.md)) |
-| `model/corridor/` | twin of the surveyed corridor with 40 paths and the fitted values |
+| `model/corridor/` | twin of the surveyed corridor with 40 paths and the fitted values, the model of Listing 1 in the paper |
 | `model/room/` | general box-shaped room with 12 paths and generic values, a starting point for other places |
 | `cs_twin/` | Python package: solver interface, data loading, NumPy reference |
 | `scripts/`, `tests/` | examples and checks |

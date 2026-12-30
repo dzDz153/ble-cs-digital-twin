@@ -8,6 +8,9 @@ import numpy as np
 import corridor_physics as cp
 
 H = os.path.dirname(os.path.abspath(__file__))
+NOTE = dict(xN="near long wall [m]", xF="long wall [m]", xA="back wall of the alcove [m]", xW="wall of the wide section [m]", ax="reflector position [m]", zt="initiator height [m]",
+            gN="reflection coefficient, near long wall", gF="reflection coefficient, long wall", gA="reflection coefficient, alcove", gW="reflection coefficient, wide section", gG="reflection coefficient, floor", gE="reflection coefficient, corridor ends",
+            n_exp="distance exponent", tau_hw="delay of the radio [s]", tau_v="velocity time constant [s]")
 
 
 def build(defaults=None):
@@ -16,8 +19,8 @@ def build(defaults=None):
     w("// Bluetooth Channel Sounding twin of the surveyed corridor: " + f"{cp.NP} paths, 72 channels, wall visibility as if/else.")
     w("// All parameters are modified ONLY through the Python interface (no PostProc writes).")
     w("Header:\n\tdTime = 2.73e-4\n\tmaxIter = 30\n\treport = Solved\nend\n")
-    w('Model [type=DAE name="BT_CS_Corridor_Fitted" domain=real method=RK2]:\n'); w("Vars [out=true]:")
-    for s in ("px = 1.3      // tag x across [m]", "py = 10.0     // tag y along [m]", "vx = 0.0", "vy = 0.0", "dflo = 0.0    // LO offset [Hz]", "eps = 0.0     // crystal offset [ppm]", "Ecs = 0.0     // energy [mJ]"): w("\t" + s)
+    w('Model [type=DAE domain=real method=RK2 name="BT_CS_Corridor_Fitted"]:\n'); w("Vars [out=true]:")
+    for s in ("px = 1.3      // initiator position across the corridor [m]", "py = 10.0     // initiator position along the corridor [m]", "vx = 0.0", "vy = 0.0", "dflo = 0.0    // LO offset [Hz]", "eps = 0.0     // crystal offset [ppm]", "Ecs = 0.0     // energy [mJ]"): w("\t" + s)
     aux, eqs, amp = [], [], []
     def var(n, v0=0.0): aux.append((n, v0)); return n
     def chain(i, tag, seq, im):
@@ -62,19 +65,21 @@ def build(defaults=None):
     for k in cp.CS_CH: w(f"\tGr{k} = 0.0\n\tGi{k} = 0.0\n\tHr{k} = 0.0\n\tHi{k} = 0.0\n\tInt{k} = 0.0")
     w("\nParams:")
     for k, v in P.items():
-        if k != "phb" and not k.startswith("fp"): w(f"\t{k} = {float(v)!r}")
+        if k != "phb" and not k.startswith("fp"): w(f"\t{k} = {float(v)!r}" + (f"     // {NOTE[k]}" if k in NOTE else ""))
     ph = cp.path_phases(P)
     for i in range(cp.NP): w(f"\tph{i+1} = {float(ph[i])!r}     // {cp.PATHS[i][0]}: bounces*phb + fp{i+1}, set from Python")
-    w("\tcl = 299792458.0"); w("\nODEs:")
+    w("\tcl = 299792458.0     // speed of light [m/s]")
+    for k in cp.CS_CH: w(f"\tkt{k} = {2 * math.pi * (cp.F0 + k * cp.DF) / cp.C_LIGHT:.15f}     // 2*pi*f/c of tone {k} [rad/m]")
+    w("\nODEs:")
     for s in ("px' = vx", "py' = vy", "vx' = (vcx - vx)/tau_v", "vy' = (vcy - vy)/tau_v", "dflo' = -dflo/tau_osc + eta_osc", "eps' = -eps/tau_clk + eta_clk", "Ecs' = P_sleep + duty_rf*P_rf + duty_cpu*P_cpu"): w("\t" + s)
     w("\nNLEs:"); o.extend(eqs); o.extend(amp)
     n = range(1, cp.NP + 1)
     w("\tpwr_sum - (" + " + ".join(f"a{i}^2" for i in n) + ") = 0"); w("\td_rtt*pwr_sum - (" + " + ".join(f"a{i}^2*L{i}" for i in n) + ") - pwr_sum*(0.5*cl*eps*1e-6*T_turn + rtt_off) = 0")
     w("\tk_los*pwr_sum - a1^2 = 0"); w("\tpsi_lo - 2*pi*dflo*T_delta = 0")
     for k in cp.CS_CH:
-        kn = 2 * math.pi * (cp.F0 + k * cp.DF) / cp.C_LIGHT; x = (k - 39) / 37.5; p2, p3 = 1.5 * x * x - .5, 2.5 * x ** 3 - 1.5 * x
-        w(f"\tGr{k} = " + " + ".join(f"a{i}*cos(ph{i} - {kn:.15f}*L{i})" for i in n)); w(f"\tGi{k} = " + " + ".join(f"a{i}*sin(ph{i} - {kn:.15f}*L{i})" for i in n))
-        th = f"(psi_lo - {4 * math.pi * (cp.F0 + k * cp.DF):.9f}*tau_hw + 2*(fe_p2*({p2:.15f}) + fe_p3*({p3:.15f})))"; m = f"exp(2*(fe_a1*({x:.15f}) + fe_a2*({p2:.15f}) + fe_a3*({p3:.15f})))"
+        x = (k - 39) / 37.5; p2, p3 = 1.5 * x * x - .5, 2.5 * x ** 3 - 1.5 * x
+        w(f"\tGr{k} = " + " + ".join(f"a{i}*cos(ph{i} - kt{k}*L{i})" for i in n)); w(f"\tGi{k} = " + " + ".join(f"a{i}*sin(ph{i} - kt{k}*L{i})" for i in n))
+        th = f"(psi_lo - 2*kt{k}*cl*tau_hw + 2*(fe_p2*({p2:.15f}) + fe_p3*({p3:.15f})))"; m = f"exp(2*(fe_a1*({x:.15f}) + fe_a2*({p2:.15f}) + fe_a3*({p3:.15f})))"
         w(f"\tHr{k} = {m}*((Gr{k}^2 - Gi{k}^2)*cos{th} - 2*Gr{k}*Gi{k}*sin{th})"); w(f"\tHi{k} = {m}*((Gr{k}^2 - Gi{k}^2)*sin{th} + 2*Gr{k}*Gi{k}*cos{th})")
         w(f"\tInt{k} = " + " + ".join(f"wf_on{j}*10^(wf_inr{j}/10)/(1 + ((({k}-wf_c{j})/wf_hw)^2)^4)" for j in (1, 2, 3)))
     w("end"); return "\n".join(o) + "\n"
@@ -82,4 +87,4 @@ def build(defaults=None):
 
 if __name__ == "__main__":
     p = os.path.join(H, "params_fitted.json"); d = json.load(open(p))["dmodl_defaults"] if os.path.exists(p) else None
-    out = os.path.join(H, "bt_cs_kinematic_multipath_fitted.dmodl"); t = build(d); open(out, "w").write(t); print("wrote", out, len(t.splitlines()), "lines,", cp.NP, "paths")
+    out = os.path.join(H, "bt_cs_kinematic_multipath_fitted.dmodl"); t = build(d); open(out, "w", encoding="utf-8", newline="\n").write(t); print("wrote", out, len(t.splitlines()), "lines,", cp.NP, "paths")
