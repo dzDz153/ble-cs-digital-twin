@@ -1,0 +1,1685 @@
+{
+ "model": "bt_cs_kinematic_multipath_fitted.dmodl",
+ "fitted_on": [
+  "261217-1reflA",
+  "261217-1reflB",
+  "261217-1reflC",
+  "261217-1reflD",
+  "261217-1reflE",
+  "261218-1reflA",
+  "261218-1reflB",
+  "261218-1reflC",
+  "261218-1reflD",
+  "261218-1reflE"
+ ],
+ "final_twin": {
+  "base": "all",
+  "calib": "all_err",
+  "method": "err",
+  "echo_gains": false
+ },
+ "interval_kind": "delete-one-reflector-spot jackknife, t with 4 degrees of freedom",
+ "note": "dmodl_defaults are the values of ap0 (median procedure). Set per_antenna_path[a] and the per-procedure draws through the Python interface.",
+ "per_procedure": {
+  "fa1": "10^((mL + sL n)/20) times a Rayleigh amplitude",
+  "fa2_and_up": "10^(sS n/20) times a Rayleigh amplitude (gS is already in the gains)",
+  "fp": "uniform phase",
+  "values": {
+   "mL": -4.799578046917571,
+   "sL": 0.33515878393604237,
+   "sS": 2.164165115044784,
+   "lnu": 1.6328935736178791
+  }
+ },
+ "parameters": {
+  "gN": {
+   "value": 0.15120140245684324,
+   "unit": "median amplitude reflection coefficient",
+   "interval95": [
+    0.01788063976869834,
+    1.278581997101582
+   ],
+   "class": "weak",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX), times the common shift of the calibration",
+   "five_rounds": [
+    0.08741723979883455,
+    0.11234771736416321,
+    0.19698366240345103,
+    0.18302417996387313,
+    0.24847148664275875
+   ],
+   "half_width_fitting_scale": 2.134894188858293,
+   "largest_recovery_error_fitting_scale": 0.17069769174343374,
+   "likelihood_value_before_shift": 0.3768183002186423
+  },
+  "gF": {
+   "value": 0.2685827159827064,
+   "unit": "median amplitude reflection coefficient",
+   "interval95": [
+    0.03572417108849581,
+    2.0192679949368286
+   ],
+   "class": "weak",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX), times the common shift of the calibration",
+   "five_rounds": [
+    0.20561042783699618,
+    0.16996144176994002,
+    0.38997438035570475,
+    0.3137951790018789,
+    0.43496167209058256
+   ],
+   "half_width_fitting_scale": 2.017331412495332,
+   "largest_recovery_error_fitting_scale": 0.12635331295942565,
+   "likelihood_value_before_shift": 0.6693514799480569
+  },
+  "gA": {
+   "value": 0.21401339248965587,
+   "unit": "median amplitude reflection coefficient",
+   "interval95": [
+    0.012371282103500048,
+    3.7022623671295474
+   ],
+   "class": "weak",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX), times the common shift of the calibration",
+   "five_rounds": [
+    0.16212836576565584,
+    0.09629632329609049,
+    0.3814719303571847,
+    0.2835546675440185,
+    0.33497143386865635
+   ],
+   "half_width_fitting_scale": 2.8506607675570717,
+   "largest_recovery_error_fitting_scale": 0.1449700641675185,
+   "likelihood_value_before_shift": 0.5333559178129659
+  },
+  "gW": {
+   "value": 0.1658176084431007,
+   "unit": "median amplitude reflection coefficient",
+   "interval95": [
+    0.010404523315053945,
+    2.642646706361569
+   ],
+   "class": "weak",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX), times the common shift of the calibration",
+   "five_rounds": [
+    0.12413459894130324,
+    0.07197046731378379,
+    0.25351019740275393,
+    0.21555611502045086,
+    0.2633656297750896
+   ],
+   "half_width_fitting_scale": 2.7686477942451275,
+   "largest_recovery_error_fitting_scale": 0.3536537755509749,
+   "likelihood_value_before_shift": 0.41324424472639315
+  },
+  "gG": {
+   "value": 0.2534526813359389,
+   "unit": "median amplitude reflection coefficient",
+   "interval95": [
+    0.03519628413886194,
+    1.8251432856643066
+   ],
+   "class": "weak",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX), times the common shift of the calibration",
+   "five_rounds": [
+    0.1648841246782928,
+    0.15423469127256276,
+    0.3360670865546218,
+    0.27781180870888983,
+    0.3589130702708045
+   ],
+   "half_width_fitting_scale": 1.974236631416262,
+   "largest_recovery_error_fitting_scale": 0.14703264518552284,
+   "likelihood_value_before_shift": 0.6316449914816461
+  },
+  "gE": {
+   "value": 0.08119938130277829,
+   "unit": "median amplitude reflection coefficient",
+   "interval95": [
+    0.011163786839612767,
+    0.5906006285034622
+   ],
+   "class": "weak",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX), times the common shift of the calibration",
+   "five_rounds": [
+    0.05937135904612205,
+    0.057136020403935,
+    0.12102442340399908,
+    0.1164486954710205,
+    0.12445009316594255
+   ],
+   "half_width_fitting_scale": 1.984232405772455,
+   "largest_recovery_error_fitting_scale": 0.31601185533601006,
+   "likelihood_value_before_shift": 0.2023619645330446
+  },
+  "n_exp": {
+   "value": 0.4465493523755173,
+   "unit": "amplitude distance exponent",
+   "interval95": [
+    0.19346612427482895,
+    0.6996325804762056
+   ],
+   "class": "weak",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    0.4716500167643052,
+    0.3917304175896132,
+    0.47429318627189415,
+    0.528545271562272,
+    0.43372513894107495
+   ],
+   "half_width_fitting_scale": 0.25308322810068834,
+   "largest_recovery_error_fitting_scale": 0.11779994313711112
+  },
+  "y0": {
+   "value": -3.9529248863739195,
+   "unit": "m",
+   "interval95": [
+    -4.148694073002432,
+    -3.757155699745407
+   ],
+   "class": "identified",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX); end walls, effective position",
+   "five_rounds": [
+    -3.9070578308200967,
+    -3.961647970250904,
+    -3.917932527853092,
+    -3.9088959469288365,
+    -3.9967481583730753
+   ],
+   "half_width_fitting_scale": 0.19576918662851264
+  },
+  "y1": {
+   "value": 33.16124889726102,
+   "unit": "m",
+   "interval95": [
+    28.479200815776338,
+    37.8432969787457
+   ],
+   "class": "weak",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX); end walls, effective position",
+   "five_rounds": [
+    33.21460813406369,
+    31.156844925513067,
+    33.11635394309482,
+    33.33178203228703,
+    33.35421683183345
+   ],
+   "half_width_fitting_scale": 4.68204808148468
+  },
+  "tau_hw[ap0]": {
+   "value": 5.140960038076762e-09,
+   "unit": "s",
+   "interval95": [
+    4.282944944361565e-09,
+    5.99897513179196e-09
+   ],
+   "class": "weak",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    5.29255979478815e-09,
+    5.114368030838982e-09,
+    5.584385273136029e-09,
+    5.242039683175782e-09,
+    5.273974288789989e-09
+   ],
+   "half_width_fitting_scale": 0.25722645394597954,
+   "largest_recovery_error_fitting_scale": 0.2755815170116127
+  },
+  "A0[ap0]": {
+   "value": 0.0005811389952385094,
+   "unit": "field at 1 m, sqrt(mW), includes antenna and transmit power",
+   "interval95": [
+    0.000383556022766902,
+    0.00088050379016488
+   ],
+   "class": "weak",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    0.0005960675746225588,
+    0.0005179339840584178,
+    0.0006037199730625993,
+    0.0006521688638921868,
+    0.0006032215475453922
+   ],
+   "half_width_fitting_scale": 0.4155042697571761
+  },
+  "fe_a1[ap0]": {
+   "value": 0.4136027432459666,
+   "unit": "Legendre coefficient, log amplitude",
+   "interval95": [
+    0.3214283639623427,
+    0.5057771225295905
+   ],
+   "class": "identified",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    0.400518021173626,
+    0.4144780559589966,
+    0.4410641999587731,
+    0.430641428164708,
+    0.39869764883634035
+   ],
+   "half_width_fitting_scale": 0.09217437928362389
+  },
+  "fe_a2[ap0]": {
+   "value": -0.05218534681721556,
+   "unit": "Legendre coefficient, log amplitude",
+   "interval95": [
+    -0.12834656542585196,
+    0.02397587179142085
+   ],
+   "class": "identified",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    -0.08076786654133424,
+    -0.0673644662985018,
+    -0.09942325643075758,
+    -0.06367399060192203,
+    -0.06383992049287589
+   ],
+   "half_width_fitting_scale": 0.07616121860863641
+  },
+  "fe_a3[ap0]": {
+   "value": -0.03231606970920359,
+   "unit": "Legendre coefficient, log amplitude",
+   "interval95": [
+    -0.067294626335177,
+    0.0026624869167698115
+   ],
+   "class": "identified",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    -0.037932643914822047,
+    -0.05573147567309756,
+    -0.0508929817632487,
+    -0.04864350751649888,
+    -0.05431164128076009
+   ],
+   "half_width_fitting_scale": 0.0349785566259734
+  },
+  "fe_p2[ap0]": {
+   "value": -0.12318935978983508,
+   "unit": "Legendre coefficient, rad",
+   "interval95": [
+    -0.19496126979147993,
+    -0.05141744978819024
+   ],
+   "class": "identified",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    -0.13285441089908884,
+    -0.16100039879241718,
+    -0.17105528840948714,
+    -0.15856923670646025,
+    -0.16308505450405938
+   ],
+   "half_width_fitting_scale": 0.07177191000164485
+  },
+  "fe_p3[ap0]": {
+   "value": -0.015968454713400068,
+   "unit": "Legendre coefficient, rad",
+   "interval95": [
+    -0.04961873472975311,
+    0.017681825302952973
+   ],
+   "class": "identified",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    -0.005997776548131102,
+    -0.0014398829157403965,
+    0.0005897554036018103,
+    -0.01190847419668045,
+    -0.015378961360125152
+   ],
+   "half_width_fitting_scale": 0.03365028001635304
+  },
+  "tau_hw[ap1]": {
+   "value": 4.5895808423524584e-09,
+   "unit": "s",
+   "interval95": [
+    3.980394688987987e-09,
+    5.198766995716929e-09
+   ],
+   "class": "weak",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    4.453529091687516e-09,
+    4.520330655003519e-09,
+    4.5409540951181605e-09,
+    4.334728174595086e-09,
+    4.669421103911404e-09
+   ],
+   "half_width_fitting_scale": 0.18262941429669982,
+   "largest_recovery_error_fitting_scale": 0.2662179748369955
+  },
+  "A0[ap1]": {
+   "value": 0.0006116959671107054,
+   "unit": "field at 1 m, sqrt(mW), includes antenna and transmit power",
+   "interval95": [
+    0.0004912215022954928,
+    0.0007617173809187595
+   ],
+   "class": "identified",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    0.0006358915485736442,
+    0.0005762387662070299,
+    0.0006437608584759615,
+    0.000627848478484849,
+    0.0006098328644913673
+   ],
+   "half_width_fitting_scale": 0.21934022240019743
+  },
+  "fe_a1[ap1]": {
+   "value": 0.14427369237491167,
+   "unit": "Legendre coefficient, log amplitude",
+   "interval95": [
+    0.04537005597753009,
+    0.24317732877229326
+   ],
+   "class": "identified",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    0.13231738238570057,
+    0.17189490073512934,
+    0.16355713040139638,
+    0.18672498275764055,
+    0.16600343480082008
+   ],
+   "half_width_fitting_scale": 0.09890363639738158
+  },
+  "fe_a2[ap1]": {
+   "value": -0.06284112221648354,
+   "unit": "Legendre coefficient, log amplitude",
+   "interval95": [
+    -0.1468722469416745,
+    0.021190002508707423
+   ],
+   "class": "identified",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    -0.04192074157521535,
+    -0.044281548981441564,
+    -0.06807121224496715,
+    -0.038267146264762956,
+    -0.07545483655340189
+   ],
+   "half_width_fitting_scale": 0.08403112472519096
+  },
+  "fe_a3[ap1]": {
+   "value": 0.002085211042862984,
+   "unit": "Legendre coefficient, log amplitude",
+   "interval95": [
+    -0.02406972271508883,
+    0.028240144800814798
+   ],
+   "class": "identified",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    -0.009315114633985211,
+    -0.011121164718871965,
+    -0.004399515186246856,
+    -0.009984395810587184,
+    -0.018987246586861697
+   ],
+   "half_width_fitting_scale": 0.026154933757951814
+  },
+  "fe_p2[ap1]": {
+   "value": -0.006871732427335577,
+   "unit": "Legendre coefficient, rad",
+   "interval95": [
+    -0.06280066504000852,
+    0.049057200185337366
+   ],
+   "class": "identified",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    -0.012366792875328684,
+    -0.032635432250282724,
+    -0.013343581202107848,
+    -0.0332858923467366,
+    -0.03422571398138082
+   ],
+   "half_width_fitting_scale": 0.05592893261267294
+  },
+  "fe_p3[ap1]": {
+   "value": -0.001029860893946242,
+   "unit": "Legendre coefficient, rad",
+   "interval95": [
+    -0.025909860755825017,
+    0.023850138967932536
+   ],
+   "class": "identified",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    -0.005680670742063516,
+    -0.007310530241106528,
+    0.0012559446465920912,
+    -0.009345578448653176,
+    0.0015193150968517523
+   ],
+   "half_width_fitting_scale": 0.024879999861878777
+  },
+  "tau_hw[ap2]": {
+   "value": 4.990389863858033e-09,
+   "unit": "s",
+   "interval95": [
+    4.716253562557362e-09,
+    5.2645261651587025e-09
+   ],
+   "class": "weak",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    5.095623431941585e-09,
+    5.1088674920414385e-09,
+    4.986531291493643e-09,
+    5.097047008565788e-09,
+    5.017928450432341e-09
+   ],
+   "half_width_fitting_scale": 0.08218399559395645,
+   "largest_recovery_error_fitting_scale": 0.2056964946148161
+  },
+  "A0[ap2]": {
+   "value": 0.0005927104484169287,
+   "unit": "field at 1 m, sqrt(mW), includes antenna and transmit power",
+   "interval95": [
+    0.0004064450051601628,
+    0.0008643375394025617
+   ],
+   "class": "identified",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    0.0006395056859130058,
+    0.0005405833624832346,
+    0.0006072823537735205,
+    0.0006580702260359742,
+    0.0006248982670551922
+   ],
+   "half_width_fitting_scale": 0.3772573659701691
+  },
+  "fe_a1[ap2]": {
+   "value": 0.40201279735892975,
+   "unit": "Legendre coefficient, log amplitude",
+   "interval95": [
+    0.3375941001994505,
+    0.466431494518409
+   ],
+   "class": "identified",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    0.3910587438671081,
+    0.3965638766362187,
+    0.4024273698531762,
+    0.3689759443691586,
+    0.3833626217858197
+   ],
+   "half_width_fitting_scale": 0.06441869715947925
+  },
+  "fe_a2[ap2]": {
+   "value": -0.08841317413892386,
+   "unit": "Legendre coefficient, log amplitude",
+   "interval95": [
+    -0.14120620626634567,
+    -0.035620142011502036
+   ],
+   "class": "identified",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    -0.0976891565701964,
+    -0.07443763783310622,
+    -0.0842352823762462,
+    -0.1009236216532037,
+    -0.08903966612925446
+   ],
+   "half_width_fitting_scale": 0.05279303212742182
+  },
+  "fe_a3[ap2]": {
+   "value": -0.05984796700038389,
+   "unit": "Legendre coefficient, log amplitude",
+   "interval95": [
+    -0.08547554680112804,
+    -0.03422038719963974
+   ],
+   "class": "identified",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    -0.046548643410845615,
+    -0.05865867739120697,
+    -0.0485012359016215,
+    -0.046182277199645246,
+    -0.0480916708534144
+   ],
+   "half_width_fitting_scale": 0.02562757980074415
+  },
+  "fe_p2[ap2]": {
+   "value": -0.17165672630576004,
+   "unit": "Legendre coefficient, rad",
+   "interval95": [
+    -0.2234964633192125,
+    -0.11981698929230758
+   ],
+   "class": "identified",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    -0.14944217945779606,
+    -0.16409995755568105,
+    -0.1480994950954284,
+    -0.13481760494909578,
+    -0.1518090349042072
+   ],
+   "half_width_fitting_scale": 0.051839737013452465
+  },
+  "fe_p3[ap2]": {
+   "value": -0.010261528497447768,
+   "unit": "Legendre coefficient, rad",
+   "interval95": [
+    -0.038607895681416336,
+    0.018084838686520797
+   ],
+   "class": "identified",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    -0.004751277662755234,
+    -0.018339413970668624,
+    -0.011155381712421485,
+    -0.004998015424846148,
+    -0.0068467267758870074
+   ],
+   "half_width_fitting_scale": 0.028346367183968567
+  },
+  "tau_hw[ap3]": {
+   "value": 4.354909747024694e-09,
+   "unit": "s",
+   "interval95": [
+    3.3208594060861955e-09,
+    5.388960087963193e-09
+   ],
+   "class": "weak",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    4.406134724195473e-09,
+    4.285012583882499e-09,
+    4.82633529688068e-09,
+    4.379328836131843e-09,
+    4.469524847445577e-09
+   ],
+   "half_width_fitting_scale": 0.31000049340569064,
+   "largest_recovery_error_fitting_scale": 0.2635277994683085
+  },
+  "A0[ap3]": {
+   "value": 0.0006143339136091252,
+   "unit": "field at 1 m, sqrt(mW), includes antenna and transmit power",
+   "interval95": [
+    0.0004488805475634605,
+    0.0008407719146193303
+   ],
+   "class": "identified",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    0.0006367473800273832,
+    0.0005621750240947113,
+    0.0006431065460929225,
+    0.0006581807597134065,
+    0.0006454474369005802
+   ],
+   "half_width_fitting_scale": 0.3137818022773376
+  },
+  "fe_a1[ap3]": {
+   "value": 0.1296271248233572,
+   "unit": "Legendre coefficient, log amplitude",
+   "interval95": [
+    0.00048041059013331777,
+    0.2587738390565811
+   ],
+   "class": "weak",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    0.09656633970514758,
+    0.13438760737142819,
+    0.06841718892641496,
+    0.09625841421855161,
+    0.07379654243710249
+   ],
+   "half_width_fitting_scale": 0.12914671423322388
+  },
+  "fe_a2[ap3]": {
+   "value": -0.06698962548247171,
+   "unit": "Legendre coefficient, log amplitude",
+   "interval95": [
+    -0.17937670027166758,
+    0.04539744930672415
+   ],
+   "class": "weak",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    -0.046663138033067264,
+    -0.030683805205877983,
+    -0.09007110504388387,
+    -0.049449458225974435,
+    -0.0414839615254413
+   ],
+   "half_width_fitting_scale": 0.11238707478919586
+  },
+  "fe_a3[ap3]": {
+   "value": -0.010818835377610728,
+   "unit": "Legendre coefficient, log amplitude",
+   "interval95": [
+    -0.03660722397507401,
+    0.014969553219852555
+   ],
+   "class": "identified",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    -0.004641630738445983,
+    -0.016881296480495935,
+    -0.010809463963174802,
+    -0.004351903080737764,
+    -0.00758892383140037
+   ],
+   "half_width_fitting_scale": 0.025788388597463283
+  },
+  "fe_p2[ap3]": {
+   "value": -0.009475917985509362,
+   "unit": "Legendre coefficient, rad",
+   "interval95": [
+    -0.045937666679960396,
+    0.02698583070894167
+   ],
+   "class": "identified",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    -0.009305960761387021,
+    -0.024765820773514018,
+    -0.021217616805987743,
+    -0.01759319932328124,
+    -0.00797602463351973
+   ],
+   "half_width_fitting_scale": 0.036461748694451034
+  },
+  "fe_p3[ap3]": {
+   "value": 0.01564895271103497,
+   "unit": "Legendre coefficient, rad",
+   "interval95": [
+    -0.01972239037398033,
+    0.051020295796050275
+   ],
+   "class": "identified",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    0.007318536086502878,
+    -0.0053945525189237715,
+    0.0073478726277347375,
+    0.0022847809262292475,
+    -0.00797698054104835
+   ],
+   "half_width_fitting_scale": 0.0353713430850153
+  },
+  "diffuse_level": {
+   "value": 0.08128499031578447,
+   "unit": "power of the first tail bin relative to unit gain",
+   "interval95": [
+    0.03270997066361896,
+    0.20199497329375354
+   ],
+   "class": "weak",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX); starting level of the generator's tail",
+   "five_rounds": [
+    0.10269307672774744,
+    0.06482428402385206,
+    0.07854332110344052,
+    0.09754700584525614,
+    0.08331337174215936
+   ],
+   "half_width_fitting_scale": 0.9102814338600309,
+   "largest_recovery_error_fitting_scale": 0.6323372816268131
+  },
+  "diffuse_decay": {
+   "value": 10.831193013336897,
+   "unit": "m of excess length",
+   "interval95": [
+    6.649932452325725,
+    17.64149379459167
+   ],
+   "class": "weak",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX); starting level of the generator's tail",
+   "five_rounds": [
+    9.362096341689366,
+    12.025884067458609,
+    11.458017193472006,
+    10.303638255805383,
+    10.35509954090429
+   ],
+   "half_width_fitting_scale": 0.48782351607761215,
+   "largest_recovery_error_fitting_scale": 0.5627016090186157
+  },
+  "noise_floor": {
+   "value": 4.436329721856062e-05,
+   "unit": "sqrt(mW)",
+   "interval95": [
+    3.3303193069689254e-05,
+    5.9096499725535554e-05
+   ],
+   "class": "identified",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    4.539067492640083e-05,
+    4.773651607722856e-05,
+    4.3800021163338965e-05,
+    4.112657998381038e-05,
+    4.2530585649665605e-05
+   ],
+   "half_width_fitting_scale": 0.2867592079938669
+  },
+  "noise_relative": {
+   "value": 0.031511094950544195,
+   "unit": "fraction of signal amplitude",
+   "interval95": [
+    0.007371387140074779,
+    0.13470315506616287
+   ],
+   "class": "weak",
+   "source": "Student-t likelihood of the tones, fit_lik.py (NumPy/JAX)",
+   "five_rounds": [
+    0.024538961103570556,
+    0.044878505130055694,
+    0.021960054109449022,
+    0.03670337405024171,
+    0.03289421318142747
+   ],
+   "half_width_fitting_scale": 1.4527338015847342
+  },
+  "generator.lnu": {
+   "value": 1.6328935736178791,
+   "unit": "see lf_sim.PAR",
+   "interval95": [
+    -1.6411278651310957,
+    4.906915012366854
+   ],
+   "class": "weak",
+   "source": "calibration with method 'err', calib.py; data generator only, not in the dmodl",
+   "five_rounds": [
+    2.368196777613114,
+    1.91783216320601,
+    0.8561819841675677,
+    0.8712670481491829,
+    1.475369123586586
+   ],
+   "half_width_fitting_scale": 3.2740214387489748,
+   "largest_recovery_error_fitting_scale": 2.6391799288718105
+  },
+  "generator.mL": {
+   "value": -4.799578046917571,
+   "unit": "see lf_sim.PAR",
+   "interval95": [
+    -9.64710158950459,
+    0.047945495669448945
+   ],
+   "class": "weak",
+   "source": "calibration with method 'err', calib.py; data generator only, not in the dmodl",
+   "five_rounds": [
+    -4.386951933233991,
+    -3.854662985294272,
+    -3.720001552773553,
+    -2.695727250255752,
+    -1.9643608924550566
+   ],
+   "half_width_fitting_scale": 4.84752354258702,
+   "largest_recovery_error_fitting_scale": 1.8711618917571364
+  },
+  "generator.sL": {
+   "value": 0.33515878393604237,
+   "unit": "see lf_sim.PAR",
+   "interval95": [
+    -8.02928126464156,
+    8.699598832513646
+   ],
+   "class": "weak",
+   "source": "calibration with method 'err', calib.py; data generator only, not in the dmodl",
+   "five_rounds": [
+    4.446982177567054,
+    3.5430476787033274,
+    2.7574151145315033,
+    4.267227429877439,
+    0.29546084003849576
+   ],
+   "half_width_fitting_scale": 8.364440048577602,
+   "largest_recovery_error_fitting_scale": 3.0346270244486
+  },
+  "generator.gS": {
+   "value": -7.9315233347931,
+   "unit": "see lf_sim.PAR",
+   "interval95": [
+    -25.379387957172867,
+    9.516341287586664
+   ],
+   "class": "weak",
+   "source": "calibration with method 'err', calib.py; data generator only, not in the dmodl",
+   "five_rounds": [
+    -10.803130340477722,
+    -11.446920414867968,
+    -4.675973223821785,
+    -6.670198110968768,
+    -3.7271750533327133
+   ],
+   "half_width_fitting_scale": 17.447864622379765,
+   "largest_recovery_error_fitting_scale": 2.554511475364297
+  },
+  "generator.sS": {
+   "value": 2.164165115044784,
+   "unit": "see lf_sim.PAR",
+   "interval95": [
+    -2.9037301722934385,
+    7.232060402383007
+   ],
+   "class": "weak",
+   "source": "calibration with method 'err', calib.py; data generator only, not in the dmodl",
+   "five_rounds": [
+    0.4162752674053847,
+    2.499562268048299,
+    0.9252725277638387,
+    2.554294380792342,
+    0.7402753681337774
+   ],
+   "half_width_fitting_scale": 5.067895287338223,
+   "largest_recovery_error_fitting_scale": 6.283863135736535
+  },
+  "generator.k1": {
+   "value": -3.2063013192503966,
+   "unit": "see lf_sim.PAR",
+   "interval95": [
+    -33.88736246850127,
+    27.47475983000048
+   ],
+   "class": "weak",
+   "source": "calibration with method 'err', calib.py; data generator only, not in the dmodl",
+   "five_rounds": [
+    0.3938412414876815,
+    0.86182008834745,
+    -8.577754008596305,
+    -11.523386871341133,
+    -11.251086015368106
+   ],
+   "half_width_fitting_scale": 30.681061149250876,
+   "largest_recovery_error_fitting_scale": 3.6620016093819805
+  },
+  "generator.l1": {
+   "value": 3.3128367279038984,
+   "unit": "see lf_sim.PAR",
+   "interval95": [
+    -21.173296822866195,
+    27.798970278673995
+   ],
+   "class": "weak",
+   "source": "calibration with method 'err', calib.py; data generator only, not in the dmodl",
+   "five_rounds": [
+    7.806278054868944,
+    7.383346501950878,
+    1.870618649436354,
+    10.109078553769889,
+    15.499615534115584
+   ],
+   "half_width_fitting_scale": 24.486133550770095,
+   "largest_recovery_error_fitting_scale": 19.322039158656512
+  },
+  "generator.sk": {
+   "value": 2.407748851743917,
+   "unit": "see lf_sim.PAR",
+   "interval95": [
+    -0.13380084458000274,
+    4.949298548067837
+   ],
+   "class": "weak",
+   "source": "calibration with method 'err', calib.py; data generator only, not in the dmodl",
+   "five_rounds": [
+    1.2436884009080127,
+    1.8994825362638497,
+    2.341676866113068,
+    1.0858235461845058,
+    1.815685479624215
+   ],
+   "half_width_fitting_scale": 2.5415496963239197,
+   "largest_recovery_error_fitting_scale": 1.9034761478810807
+  },
+  "generator.ns": {
+   "value": -7.042034626754165,
+   "unit": "see lf_sim.PAR",
+   "interval95": [
+    -35.5080896180767,
+    21.42402036456837
+   ],
+   "class": "weak",
+   "source": "calibration with method 'err', calib.py; data generator only, not in the dmodl",
+   "five_rounds": [
+    -11.512701366863014,
+    -11.629812706987972,
+    -0.693964364067071,
+    -0.8812611569143609,
+    -1.8308653598144193
+   ],
+   "half_width_fitting_scale": 28.466054991322537,
+   "largest_recovery_error_fitting_scale": 5.99187088657937
+  },
+  "generator.k2": {
+   "value": -27.132772894646624,
+   "unit": "see lf_sim.PAR",
+   "interval95": [
+    -53.978963541874236,
+    -0.28658224741901606
+   ],
+   "class": "weak",
+   "source": "calibration with method 'err', calib.py; data generator only, not in the dmodl",
+   "five_rounds": [
+    -28.34127546790743,
+    -30.473893264248687,
+    -28.977967330797668,
+    -18.172733444786985,
+    -21.218852067769625
+   ],
+   "half_width_fitting_scale": 26.84619064722761,
+   "largest_recovery_error_fitting_scale": 2.840319850626205
+  },
+  "generator.n2": {
+   "value": -0.36525950319481604,
+   "unit": "see lf_sim.PAR",
+   "interval95": [
+    -2.659087757630501,
+    1.928568751240869
+   ],
+   "class": "weak",
+   "source": "calibration with method 'err', calib.py; data generator only, not in the dmodl",
+   "five_rounds": [
+    -0.9735004074532918,
+    -0.9058037499865833,
+    -1.1900871847811467,
+    -0.038653774992187584,
+    -0.45591919036677797
+   ],
+   "half_width_fitting_scale": 2.293828254435685,
+   "largest_recovery_error_fitting_scale": 0.41997834951614443
+  },
+  "generator.l2": {
+   "value": 29.256621543137644,
+   "unit": "see lf_sim.PAR",
+   "interval95": [
+    7.002380966741988,
+    51.5108621195333
+   ],
+   "class": "weak",
+   "source": "calibration with method 'err', calib.py; data generator only, not in the dmodl",
+   "five_rounds": [
+    15.836368432468692,
+    26.015199360417355,
+    19.21551215302142,
+    14.712012547895707,
+    17.110780352745948
+   ],
+   "half_width_fitting_scale": 22.254240576395656,
+   "largest_recovery_error_fitting_scale": 12.043615918726854
+  },
+  "generator.o2": {
+   "value": 0.9569444351222557,
+   "unit": "see lf_sim.PAR",
+   "interval95": [
+    -20.981627444633414,
+    22.895516314877927
+   ],
+   "class": "weak",
+   "source": "calibration with method 'err', calib.py; data generator only, not in the dmodl",
+   "five_rounds": [
+    9.717105752109289,
+    6.018209228959225,
+    0.07853685326889251,
+    0.17268206312488507,
+    0.2406394370661381
+   ],
+   "half_width_fitting_scale": 21.93857187975567,
+   "largest_recovery_error_fitting_scale": 2.5164000361258787
+  },
+  "loss_p50_dbm": {
+   "value": -91.63329397210543,
+   "unit": "dBm",
+   "interval95": [
+    -94.84751367759864,
+    -88.41907426661223
+   ],
+   "class": "weak",
+   "source": "tone quality flags, all runs used for the fit",
+   "five_rounds": [
+    -91.39471388814995,
+    -91.97161891385943,
+    -91.92232131453711,
+    -91.85724694431514,
+    -90.43343140141806
+   ],
+   "half_width_fitting_scale": 3.2142197054932087
+  },
+  "loss_slope_db": {
+   "value": 3.4884582969711846,
+   "unit": "dB",
+   "interval95": [
+    1.412682734384886,
+    5.564233859557483
+   ],
+   "class": "weak",
+   "source": "tone quality flags, all runs used for the fit",
+   "five_rounds": [
+    3.8824920824932163,
+    3.058875694142073,
+    3.079669835525069,
+    3.58541612248583,
+    3.9173441734640417
+   ],
+   "half_width_fitting_scale": 2.0757755625862986
+  },
+  "wf_hw": {
+   "value": 8.883997359893888,
+   "unit": "channels",
+   "interval95": [
+    8.079701059124766,
+    9.68829366066301
+   ],
+   "class": "identified",
+   "source": "tone quality flags, all runs used for the fit",
+   "five_rounds": [
+    8.861834557782887,
+    9.104639573561135,
+    8.835585576961646,
+    8.926120187896148,
+    8.656198678084793
+   ],
+   "half_width_fitting_scale": 0.8042963007691218
+  },
+  "wf_c1": {
+   "value": 9.912181448681885,
+   "unit": "channel index",
+   "interval95": [
+    9.70892042846444,
+    10.11544246889933
+   ],
+   "class": "identified",
+   "source": "tone quality flags, all runs used for the fit",
+   "five_rounds": [
+    9.9005258151326,
+    9.95259391747241,
+    9.917395904746158,
+    9.912904263021478,
+    9.840187463204135
+   ],
+   "half_width_fitting_scale": 0.20326102021744566
+  },
+  "wf_level1": {
+   "value": 0.043788283237560975,
+   "unit": "tone-loss probability in band at -70 dBm",
+   "interval95": [
+    0.03153402644114629,
+    0.05604254003397566
+   ],
+   "class": "identified",
+   "source": "tone quality flags, all runs used for the fit",
+   "five_rounds": [
+    0.04133316931381335,
+    0.0420121985014563,
+    0.047194596150167314,
+    0.04441300735431402,
+    0.045736022406497996
+   ],
+   "half_width_fitting_scale": 0.012254256796414679
+  },
+  "wf_c2": {
+   "value": 34.04260553892952,
+   "unit": "channel index",
+   "interval95": [
+    33.10261110782153,
+    34.98259997003751
+   ],
+   "class": "identified",
+   "source": "tone quality flags, all runs used for the fit",
+   "five_rounds": [
+    34.03057199439947,
+    33.867470667016974,
+    33.82428187998781,
+    34.151480458799746,
+    34.274605495413745
+   ],
+   "half_width_fitting_scale": 0.9399944311079876
+  },
+  "wf_level2": {
+   "value": 0.04220521534374319,
+   "unit": "tone-loss probability in band at -70 dBm",
+   "interval95": [
+    0.03117058795236395,
+    0.05323984273512243
+   ],
+   "class": "identified",
+   "source": "tone quality flags, all runs used for the fit",
+   "five_rounds": [
+    0.04312332221271476,
+    0.044354920890164684,
+    0.043991486331300386,
+    0.03978201254592929,
+    0.03991868593012413
+   ],
+   "half_width_fitting_scale": 0.011034627391379238
+  },
+  "wf_c3": {
+   "value": 59.60349562371775,
+   "unit": "channel index",
+   "interval95": [
+    58.9045179878228,
+    60.3024732596127
+   ],
+   "class": "identified",
+   "source": "tone quality flags, all runs used for the fit",
+   "five_rounds": [
+    59.5069969472129,
+    59.44786639551807,
+    59.804653846750966,
+    59.64178153700224,
+    59.669489617795406
+   ],
+   "half_width_fitting_scale": 0.6989776358949477
+  },
+  "wf_level3": {
+   "value": 0.024814759876186233,
+   "unit": "tone-loss probability in band at -70 dBm",
+   "interval95": [
+    0.01920495002881023,
+    0.030424569723562236
+   ],
+   "class": "identified",
+   "source": "tone quality flags, all runs used for the fit",
+   "five_rounds": [
+    0.023701335084522632,
+    0.023473777338155685,
+    0.02552044115831686,
+    0.02576932497471861,
+    0.025625681023157793
+   ],
+   "half_width_fitting_scale": 0.005609809847376004
+  },
+  "rtt_off": {
+   "value": 9.251453136644185,
+   "unit": "m",
+   "interval95": [
+    6.941182507001161,
+    11.56172376628721
+   ],
+   "class": "weak",
+   "source": "median of rtt_raw minus power-weighted path length, all runs",
+   "five_rounds": [
+    9.176950590839366,
+    10.09016245007693,
+    9.246631078845216,
+    9.000431870698744,
+    8.933645053919363
+   ],
+   "half_width_fitting_scale": 2.3102706296430253
+  },
+  "rtt_law": {
+   "value": [
+    8.580205969966407,
+    0.7028113109526655,
+    2.2450474040297617,
+    6.0001517119354935
+   ],
+   "unit": "rtt = b0 + b1 d - b2 (P+65)/10 + b3 max(-(P+65)/10,0)^2",
+   "interval95": [
+    [
+     8.170605205270807,
+     8.926161753703633
+    ],
+    [
+     0.6145559137383204,
+     0.7972961069656952
+    ],
+    [
+     1.7500861930227425,
+     2.77981072241269
+    ],
+    [
+     5.1535388123050225,
+     6.668523576418486
+    ]
+   ],
+   "class": "identified",
+   "source": "run_measlayer.py; outside the dmodl, applied in the data generator (taken over from the first identification, not refitted)",
+   "resid_sd_by_power": [
+    [
+     -85,
+     8.591091551197907
+    ],
+    [
+     -80,
+     7.2966215500354155
+    ],
+    [
+     -75,
+     5.0576938814572845
+    ],
+    [
+     -70,
+     3.583940746228971
+    ],
+    [
+     -65,
+     2.921222417179155
+    ],
+    [
+     -60,
+     1.8188423008899037
+    ],
+    [
+     -55,
+     1.2846055410411619
+    ]
+   ]
+  },
+  "tone_step": {
+   "value": 0.000273,
+   "unit": "s",
+   "interval95": [
+    0.000257,
+    0.000291
+   ],
+   "class": "identified",
+   "source": "apparent value from Doppler, range over paths and runs 0.257-0.291 ms; the configured value is in the firmware, which I have not read (taken over from the first identification, not refitted)"
+  },
+  "tau_v": {
+   "value": 2.368089302170855,
+   "unit": "s",
+   "interval95": [
+    0.3014278102576049,
+    6.334453939102262
+   ],
+   "class": "weak",
+   "source": "velocity correlation time, EM Kalman smoother; mixes command changes with the lag; interval spans EM and batch, both axes (taken over from the first identification, not refitted)",
+   "em_along": {
+    "batch_tau_v": 6.334453939102262,
+    "batch_sd": 0.5056770329065959,
+    "em_tau_v": 3.5877131682356875,
+    "em_sd": 0.5599985994952569,
+    "em_obs_sd": 0.018586879611505968
+   },
+   "em_across": {
+    "batch_tau_v": 0.3014278102576049,
+    "batch_sd": 0.4482514722358327,
+    "em_tau_v": 1.5630700337769172,
+    "em_sd": 0.369285157195214,
+    "em_obs_sd": 0.017467280023353425
+   }
+  },
+  "wf_inr1": {
+   "value": 15.0,
+   "unit": "dB",
+   "interval95": null,
+   "class": "fixed-assumption",
+   "source": "interference power is not logged; only the loss probability is identified"
+  },
+  "wf_on1": {
+   "value": 0.0,
+   "unit": "0/1",
+   "interval95": null,
+   "class": "scenario",
+   "source": "switch drawn per procedure with probability wf_level"
+  },
+  "wf_inr2": {
+   "value": 15.0,
+   "unit": "dB",
+   "interval95": null,
+   "class": "fixed-assumption",
+   "source": "interference power is not logged; only the loss probability is identified"
+  },
+  "wf_on2": {
+   "value": 0.0,
+   "unit": "0/1",
+   "interval95": null,
+   "class": "scenario",
+   "source": "switch drawn per procedure with probability wf_level"
+  },
+  "wf_inr3": {
+   "value": 15.0,
+   "unit": "dB",
+   "interval95": null,
+   "class": "fixed-assumption",
+   "source": "interference power is not logged; only the loss probability is identified"
+  },
+  "wf_on3": {
+   "value": 0.0,
+   "unit": "0/1",
+   "interval95": null,
+   "class": "scenario",
+   "source": "switch drawn per procedure with probability wf_level"
+  },
+  "xN": {
+   "value": -0.135,
+   "unit": "m",
+   "interval95": null,
+   "class": "surveyed",
+   "source": "corridor-plan.svg"
+  },
+  "xF": {
+   "value": 2.755,
+   "unit": "m",
+   "interval95": null,
+   "class": "surveyed",
+   "source": "corridor-plan.svg"
+  },
+  "xA": {
+   "value": -1.82,
+   "unit": "m",
+   "interval95": null,
+   "class": "surveyed",
+   "source": "corridor-plan.svg"
+  },
+  "xW": {
+   "value": 4.198,
+   "unit": "m",
+   "interval95": null,
+   "class": "surveyed",
+   "source": "corridor-plan.svg"
+  },
+  "yN0": {
+   "value": -0.17,
+   "unit": "m",
+   "interval95": null,
+   "class": "surveyed",
+   "source": "corridor-plan.svg"
+  },
+  "yL": {
+   "value": 10.37,
+   "unit": "m",
+   "interval95": null,
+   "class": "surveyed",
+   "source": "corridor-plan.svg"
+  },
+  "yR": {
+   "value": 16.06,
+   "unit": "m",
+   "interval95": null,
+   "class": "surveyed",
+   "source": "corridor-plan.svg"
+  },
+  "yN1": {
+   "value": 27.7,
+   "unit": "m",
+   "interval95": null,
+   "class": "surveyed",
+   "source": "corridor-plan.svg"
+  },
+  "yF0": {
+   "value": -0.163,
+   "unit": "m",
+   "interval95": null,
+   "class": "surveyed",
+   "source": "corridor-plan.svg"
+  },
+  "yF1": {
+   "value": 19.8,
+   "unit": "m",
+   "interval95": null,
+   "class": "surveyed",
+   "source": "corridor-plan.svg"
+  },
+  "yW1": {
+   "value": 29.976,
+   "unit": "m",
+   "interval95": null,
+   "class": "surveyed",
+   "source": "corridor-plan.svg"
+  },
+  "ax": {
+   "value": 0.78,
+   "unit": "m or m/s",
+   "interval95": null,
+   "class": "scenario",
+   "source": "per procedure, from motion capture"
+  },
+  "ay": {
+   "value": 5.79,
+   "unit": "m or m/s",
+   "interval95": null,
+   "class": "scenario",
+   "source": "per procedure, from motion capture"
+  },
+  "az": {
+   "value": 1.41,
+   "unit": "m or m/s",
+   "interval95": null,
+   "class": "scenario",
+   "source": "per procedure, from motion capture"
+  },
+  "zt": {
+   "value": 1.4,
+   "unit": "m or m/s",
+   "interval95": null,
+   "class": "scenario",
+   "source": "per procedure, from motion capture"
+  },
+  "vcx": {
+   "value": 0.0,
+   "unit": "m or m/s",
+   "interval95": null,
+   "class": "scenario",
+   "source": "per procedure, from motion capture"
+  },
+  "vcy": {
+   "value": 0.0,
+   "unit": "m or m/s",
+   "interval95": null,
+   "class": "scenario",
+   "source": "per procedure, from motion capture"
+  },
+  "phb": {
+   "value": 3.141592653589793,
+   "unit": "rad per bounce",
+   "interval95": null,
+   "class": "fixed-assumption",
+   "source": "path phases are random in the likelihood; centre phases are not identifiable"
+  },
+  "T_delta": {
+   "value": 8e-05,
+   "unit": "s",
+   "interval95": null,
+   "class": "fixed-assumption",
+   "source": "no effect on the tones and no measurement in the data set"
+  },
+  "T_turn": {
+   "value": 0.00015,
+   "unit": "s",
+   "interval95": null,
+   "class": "fixed-assumption",
+   "source": "no effect on the tones and no measurement in the data set"
+  },
+  "tau_osc": {
+   "value": 2.0,
+   "unit": "s",
+   "interval95": null,
+   "class": "fixed-assumption",
+   "source": "no effect on the tones and no measurement in the data set"
+  },
+  "tau_clk": {
+   "value": 30.0,
+   "unit": "s",
+   "interval95": null,
+   "class": "fixed-assumption",
+   "source": "no effect on the tones and no measurement in the data set"
+  },
+  "eta_osc": {
+   "value": 0.0,
+   "unit": "Hz/s",
+   "interval95": null,
+   "class": "fixed-assumption",
+   "source": "no effect on the tones and no measurement in the data set"
+  },
+  "eta_clk": {
+   "value": 0.0,
+   "unit": "ppm/s",
+   "interval95": null,
+   "class": "fixed-assumption",
+   "source": "no effect on the tones and no measurement in the data set"
+  },
+  "P_sleep": {
+   "value": 0.006,
+   "unit": "mW",
+   "interval95": null,
+   "class": "fixed-assumption",
+   "source": "no effect on the tones and no measurement in the data set"
+  },
+  "P_rf": {
+   "value": 18.0,
+   "unit": "mW",
+   "interval95": null,
+   "class": "fixed-assumption",
+   "source": "no effect on the tones and no measurement in the data set"
+  },
+  "P_cpu": {
+   "value": 12.0,
+   "unit": "mW",
+   "interval95": null,
+   "class": "fixed-assumption",
+   "source": "no effect on the tones and no measurement in the data set"
+  },
+  "duty_rf": {
+   "value": 0.0,
+   "unit": "1",
+   "interval95": null,
+   "class": "fixed-assumption",
+   "source": "no effect on the tones and no measurement in the data set"
+  },
+  "duty_cpu": {
+   "value": 0.0,
+   "unit": "1",
+   "interval95": null,
+   "class": "fixed-assumption",
+   "source": "no effect on the tones and no measurement in the data set"
+  }
+ },
+ "dmodl_defaults": {
+  "gN": 0.15120140245684324,
+  "gF": 0.2685827159827064,
+  "gA": 0.21401339248965587,
+  "gW": 0.1658176084431007,
+  "gG": 0.2534526813359389,
+  "gE": 0.08119938130277829,
+  "n_exp": 0.4465493523755173,
+  "A0": 0.0005811389952385094,
+  "tau_hw": 5.140960038076762e-09,
+  "y0": -3.9529248863739195,
+  "y1": 33.16124889726102,
+  "fe_a1": 0.4136027432459666,
+  "fe_a2": -0.05218534681721556,
+  "fe_a3": -0.03231606970920359,
+  "fe_p2": -0.12318935978983508,
+  "fe_p3": -0.015968454713400068,
+  "rtt_off": 9.251453136644185,
+  "tau_v": 2.368089302170855,
+  "wf_c1": 9.912181448681885,
+  "wf_c2": 34.04260553892952,
+  "wf_c3": 59.60349562371775,
+  "wf_hw": 8.883997359893888,
+  "fa1": 0.5754678923956764
+ },
+ "per_antenna_path": [
+  {
+   "gN": 0.15120140245684324,
+   "gF": 0.2685827159827064,
+   "gA": 0.21401339248965587,
+   "gW": 0.1658176084431007,
+   "gG": 0.2534526813359389,
+   "gE": 0.08119938130277829,
+   "n_exp": 0.4465493523755173,
+   "A0": 0.0005811389952385094,
+   "tau_hw": 5.140960038076762e-09,
+   "y0": -3.9529248863739195,
+   "y1": 33.16124889726102,
+   "fe_a1": 0.4136027432459666,
+   "fe_a2": -0.05218534681721556,
+   "fe_a3": -0.03231606970920359,
+   "fe_p2": -0.12318935978983508,
+   "fe_p3": -0.015968454713400068,
+   "rtt_off": 9.251453136644185,
+   "tau_v": 2.368089302170855,
+   "wf_c1": 9.912181448681885,
+   "wf_c2": 34.04260553892952,
+   "wf_c3": 59.60349562371775,
+   "wf_hw": 8.883997359893888,
+   "fa1": 0.5754678923956764
+  },
+  {
+   "gN": 0.15120140245684324,
+   "gF": 0.2685827159827064,
+   "gA": 0.21401339248965587,
+   "gW": 0.1658176084431007,
+   "gG": 0.2534526813359389,
+   "gE": 0.08119938130277829,
+   "n_exp": 0.4465493523755173,
+   "A0": 0.0006116959671107054,
+   "tau_hw": 4.5895808423524584e-09,
+   "y0": -3.9529248863739195,
+   "y1": 33.16124889726102,
+   "fe_a1": 0.14427369237491167,
+   "fe_a2": -0.06284112221648354,
+   "fe_a3": 0.002085211042862984,
+   "fe_p2": -0.006871732427335577,
+   "fe_p3": -0.001029860893946242,
+   "rtt_off": 9.251453136644185,
+   "tau_v": 2.368089302170855,
+   "wf_c1": 9.912181448681885,
+   "wf_c2": 34.04260553892952,
+   "wf_c3": 59.60349562371775,
+   "wf_hw": 8.883997359893888,
+   "fa1": 0.5754678923956764
+  },
+  {
+   "gN": 0.15120140245684324,
+   "gF": 0.2685827159827064,
+   "gA": 0.21401339248965587,
+   "gW": 0.1658176084431007,
+   "gG": 0.2534526813359389,
+   "gE": 0.08119938130277829,
+   "n_exp": 0.4465493523755173,
+   "A0": 0.0005927104484169287,
+   "tau_hw": 4.990389863858033e-09,
+   "y0": -3.9529248863739195,
+   "y1": 33.16124889726102,
+   "fe_a1": 0.40201279735892975,
+   "fe_a2": -0.08841317413892386,
+   "fe_a3": -0.05984796700038389,
+   "fe_p2": -0.17165672630576004,
+   "fe_p3": -0.010261528497447768,
+   "rtt_off": 9.251453136644185,
+   "tau_v": 2.368089302170855,
+   "wf_c1": 9.912181448681885,
+   "wf_c2": 34.04260553892952,
+   "wf_c3": 59.60349562371775,
+   "wf_hw": 8.883997359893888,
+   "fa1": 0.5754678923956764
+  },
+  {
+   "gN": 0.15120140245684324,
+   "gF": 0.2685827159827064,
+   "gA": 0.21401339248965587,
+   "gW": 0.1658176084431007,
+   "gG": 0.2534526813359389,
+   "gE": 0.08119938130277829,
+   "n_exp": 0.4465493523755173,
+   "A0": 0.0006143339136091252,
+   "tau_hw": 4.354909747024694e-09,
+   "y0": -3.9529248863739195,
+   "y1": 33.16124889726102,
+   "fe_a1": 0.1296271248233572,
+   "fe_a2": -0.06698962548247171,
+   "fe_a3": -0.010818835377610728,
+   "fe_p2": -0.009475917985509362,
+   "fe_p3": 0.01564895271103497,
+   "rtt_off": 9.251453136644185,
+   "tau_v": 2.368089302170855,
+   "wf_c1": 9.912181448681885,
+   "wf_c2": 34.04260553892952,
+   "wf_c3": 59.60349562371775,
+   "wf_hw": 8.883997359893888,
+   "fa1": 0.5754678923956764
+  }
+ ]
+}

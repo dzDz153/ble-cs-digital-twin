@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3.8 -2.2 34.400 6.800" width="1032" height="204" color="#3c3c38">
+<!-- LPWL corridor testbed. Units: metres. svg x = testbed y (along the corridor), svg y = testbed x (across,
+     downwards), origin = anchor b6. Wall faces from the 2022 survey, openings from the building plan. -->
+<path id="floor" fill="currentColor" fill-opacity="0.06" d="M-3.375 -0.135L-2.360 -0.135L-2.360 -2.200L-0.170 -2.200L-0.170 -0.135L10.370 -0.135L10.370 -1.820L16.060 -1.820L16.060 -0.135L27.700 -0.135L27.700 -2.200L29.850 -2.200L29.850 -0.135L30.600 -0.135L30.600 2.755L29.976 2.755L29.976 4.198L19.800 4.198L19.800 2.755L-0.163 2.755L-0.163 4.600L-3.375 4.600Z"/>
+<path id="walls" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="0.2" stroke-linejoin="miter" d="M-2.460 -2.200L-2.460 -0.235L-3.475 -0.235L-3.475 4.600M-0.263 4.600L-0.263 2.855L19.700 2.855L19.700 4.298L21.810 4.298M22.490 4.298L24.300 4.298M25.090 4.298L30.076 4.298L30.076 2.849L30.600 2.849M-0.070 -2.200L-0.070 -0.235L2.560 -0.235M3.350 -0.235L7.540 -0.235M8.440 -0.235L10.270 -0.235L10.270 -1.920L16.160 -1.920L16.160 -0.235L23.280 -0.235M24.300 -0.235L27.600 -0.235L27.600 -2.200M29.950 -2.200L29.950 -0.235L30.600 -0.235"/>
+</svg>
