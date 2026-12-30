@@ -4,14 +4,14 @@ title: ble-cs-digital-twin
 type: dataset
 authors:
   - {given-names: Dzenita, family-names: Dzafic, affiliation: Graz University of Technology}
+  - {given-names: Izudin, family-names: Džafić, affiliation: University of Sarajevo}
   - {given-names: Michael, family-names: Sedlak, affiliation: Graz University of Technology}
-  - {given-names: Izudin, family-names: Dzafic, affiliation: University of Sarajevo}
 preferred-citation:
   type: article
   title: Identifying Digital Twins from Bluetooth 6.0 Channel Sounding
   authors:
     - {given-names: Dzenita, family-names: Dzafic}
+    - {given-names: Izudin, family-names: Džafić}
     - {given-names: Michael, family-names: Sedlak}
-    - {given-names: Izudin, family-names: Dzafic}
   year: 2026
   status: in-preparation

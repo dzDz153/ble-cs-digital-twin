@@ -2,7 +2,7 @@
 
 Bluetooth 6.0 Channel Sounding (CS) measurements recorded in motion, with motion-capture ground truth, and a digital twin of the same corridor as a `.dmodl` model. Python scripts run the model with the [modelSolver](https://github.com/idzafic/modelSolver) core, which is available in Python through the [dTwin](https://github.com/idzafic/dTwin) package.
 
-The repository accompanies the paper *Identifying Digital Twins from Bluetooth 6.0 Channel Sounding* by Dzenita Dzafic, Michael Sedlak, and Izudin Dzafic (in preparation).
+The repository accompanies the paper *Identifying Digital Twins from Bluetooth 6.0 Channel Sounding* by Dzenita Dzafic, Izudin Džafić, and Michael Sedlak (in preparation).
 
 ![Motion tracks](figures/motion_tracks.png)
 
