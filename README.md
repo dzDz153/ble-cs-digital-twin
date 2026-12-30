@@ -52,11 +52,11 @@ In the corridor model, x runs across and y along the corridor, and z is the heig
 
 Each `.dmodl` is written by the Python script next to it (`build_dmodl_fitted.py`, `build_dmodl.py`), because the language has no loops. Change the script, not the `.dmodl`.
 
-## What the model covers
+## About the corridor model
 
-- The `.dmodl` holds the distinct propagation paths, the tag motion and the front end. The random echo tail and the receiver noise used in the paper are **not** part of it. Simulated distances are therefore clearly more accurate than recorded ones, and the scripts here do not reproduce the ranging results of the paper.
-- The fitted values describe this corridor and hardware as a set. Many are weakly determined one by one. `model/corridor/params_fitted.json` gives an interval and a class for each. Script names in its `source` fields refer to the identification code, which is not included.
-- All ten runs were used for the final fit, so they are not independent test data for this model.
+- The `.dmodl` describes the propagation paths, the tag motion and the radio front end. In the paper, a random echo tail and receiver noise are added on top. Without these two, simulated distances come closer to the true distance than recorded ones, so the ranging results of the paper need the full generator.
+- The values are fitted to this corridor and this hardware, and they work together as a set. `model/corridor/params_fitted.json` lists an interval and a class for each value; many single values have wide intervals. Script names in its `source` fields refer to the identification code, which is not in this repository.
+- The final fit uses all ten runs. For an independent test of the model, use recordings from outside this dataset.
 
 ## Citation and license
 
