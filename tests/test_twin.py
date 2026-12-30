@@ -10,7 +10,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "model" / "room"), str(ROOT / "model" / "c
 import build_dmodl
 import build_dmodl_fitted
 from cs_twin import CorridorTwin, RoomTwin, ifft_distance, physics as ph
-from cs_twin.data import SPOTS, load_cs, load_track, poses, recorded_tones, reflector
+from cs_twin.data import SPOTS, load_cs, load_track, paper_selection, poses, recorded_tones, reflector
 from cs_twin.twin import corridor
 
 DT, N = 2.73e-4, 100
@@ -109,6 +109,13 @@ def test_recordings(day, spot):
     near = np.abs(t[:, None] - d.mocap_time.to_numpy()[None, ::40]).min(0) < 0.03
     at = np.stack([np.interp(d.mocap_time[::40], t, track[c]) for c in "xyz"], 1)
     assert np.median(np.linalg.norm(at - tag[::40], axis=1)[near]) < 0.02
+
+
+def test_paper_selection():
+    """Number of procedures given in the paper."""
+    n = [len(paper_selection(load_cs(f"{day}-1refl{s}"))) for day in ("261217", "261218") for s in SPOTS]
+    assert n == [3551, 3753, 4174, 3771, 3697, 3479, 4060, 4013, 3709, 3641]
+    assert sum(n) == 37848
 
 
 def test_recorded_tones():

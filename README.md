@@ -24,7 +24,7 @@ No separate modelSolver binary is needed.
 
 | Folder | Content |
 |---|---|
-| `data/channel_sounding/` | 38,906 CS procedures in 10 runs of 10 min: raw tones, distances and true distance ([description](data/channel_sounding/README.md)) |
+| `data/channel_sounding/` | the 37,848 CS procedures of the paper, from 10 runs of 10 min: raw tones, distances and true distance ([description](data/README.md)) |
 | `data/motion/`, `data/map/` | full tag tracks at 20 Hz, reflector survey and corridor plan ([description](data/README.md)) |
 | `model/corridor/` | twin of the surveyed corridor with 40 paths and the fitted values, the model of Listing 1 in the paper |
 | `model/room/` | general box-shaped room with 12 paths and generic values, a starting point for other places |

@@ -21,7 +21,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from cs_twin import CorridorTwin, ifft_distance
-from cs_twin.data import load_cs, poses, recorded_tones
+from cs_twin.data import load_cs, paper_selection, poses, recorded_tones
 
 T_STEP = 0.273e-3       # s, apparent time between two tones in the recordings
 
@@ -36,7 +36,10 @@ def main():
     a = ap.parse_args()
 
     d = load_cs(a.run)
-    d = d[d[f"ap{a.ap}_tq"].eq("ok") & d[["true_distance", "vx"]].notna().all(axis=1)]
+    if d.empty:
+        sys.exit(f"no run {a.run}")
+    d = paper_selection(d)
+    d = d[d[f"ap{a.ap}_tq"].eq("ok")]
     if d.empty:
         sys.exit(f"no usable rows for run {a.run}, antenna path {a.ap}")
     d = d.sample(min(a.n, len(d)), random_state=a.seed).sort_values("mocap_time")

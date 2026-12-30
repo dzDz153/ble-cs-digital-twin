@@ -58,6 +58,22 @@ def load_cs(run=None, columns=None, path=DATA / "channel_sounding" / "cs-mocap.p
     return pd.read_parquet(path, columns=columns, filters=None if run is None else [("dataset", "==", run)])
 
 
+def paper_selection(d, min_tones=20):
+    """The procedures used in the paper: 37,848 of the 38,906 recorded ones.
+
+    Kept are rows with a known tag position and at least `min_tones` tones of high quality
+    on both devices for one or more antenna paths.
+    """
+    known = d[["initiator_x", "initiator_y", "initiator_z", "vx", "vy", "vz"]].notna().all(axis=1).to_numpy()
+    tones = np.zeros(len(d), int)
+    for ap in range(4):
+        f = {k: np.stack(d[f"ap{ap}_{k}"].to_numpy()) for k in ("i_l", "q_l", "i_p", "q_p", "tqi_l", "tqi_p")}
+        good = ((f["tqi_l"] == 0) & (f["tqi_p"] == 0)
+                & ((f["i_l"] != 0) | (f["q_l"] != 0)) & ((f["i_p"] != 0) | (f["q_p"] != 0)))
+        tones = np.maximum(tones, good.sum(1))
+    return d[known & (tones >= min_tones)]
+
+
 def poses(d, delay=CS_DELAY):
     """Reflector position, tag position and tag velocity of every row, testbed frame.
 
